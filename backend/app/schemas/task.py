@@ -11,7 +11,7 @@ class TaskStatus(StrEnum):
 
 
 class TaskBase(BaseModel):
-    title: str = Field(..., min_length=1, max_length=200)
+    title: str = Field(..., min_length=1, max_length=100)
     description: str = Field(..., min_length=1)
     status: TaskStatus = TaskStatus.TODO
 
@@ -32,7 +32,7 @@ class TaskCreate(TaskBase):
 
 
 class TaskUpdate(BaseModel):
-    title: str | None = Field(default=None, min_length=1, max_length=200)
+    title: str | None = Field(default=None, min_length=1, max_length=100)
     description: str | None = Field(default=None, min_length=1)
     status: TaskStatus | None = None
 

@@ -13,6 +13,17 @@ def read_tasks(db: Session = Depends(get_db)) -> list[TaskRead]:
     return task_crud.get_tasks(db)
 
 
+@router.get("/{task_id}", response_model=TaskRead)
+def read_task(task_id: int, db: Session = Depends(get_db)) -> TaskRead:
+    task = task_crud.get_task(db, task_id)
+    if task is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Task not found",
+        )
+    return task
+
+
 @router.post("", response_model=TaskRead, status_code=status.HTTP_201_CREATED)
 def create_task(task_in: TaskCreate, db: Session = Depends(get_db)) -> TaskRead:
     return task_crud.create_task(db, task_in)
