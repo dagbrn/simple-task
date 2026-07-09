@@ -14,6 +14,9 @@ export const taskService = {
   update(id, payload) {
     return api.put(`/tasks/${id}`, payload)
   },
+  getById(id) {
+    return api.get(`/tasks/${id}`)
+  },
   remove(id) {
     return api.delete(`/tasks/${id}`)
   },
